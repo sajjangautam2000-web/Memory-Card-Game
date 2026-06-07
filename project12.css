@@ -1,0 +1,98 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.heading{
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    background-color:    #f0fdf4;
+    height: 450px;
+    max-width: 350px;
+    width: 100%;
+    padding: 1rem;
+    justify-content: space-evenly;
+}
+.upper-section{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.new-game{
+    padding: 0.5rem 1rem;
+    background-color: white;
+    color: light-dark(rgba(20, 20, 19, 1), rgba(250, 249, 245, 1));
+    border: 1px solid light-dark(rgba(31, 30, 29, 0.3), rgba(222, 220, 209, 0.3));
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+.new-game:hover{
+    background-color: rgb(241, 235, 235);
+    cursor: pointer;
+}
+.card-section{
+    display: grid;
+    grid-template-columns: repeat(4,70px);
+    grid-template-rows: repeat(4,70px);
+    gap: 8px;
+}
+.card{
+   cursor: pointer;
+   perspective: 600px;
+}
+.card-inner{
+   width: 100%;
+   height: 100%;
+   position: relative;
+   transition: 0.4s ease;
+   transform-style: preserve-3d;
+}
+.card-front{
+    background-color: light-dark(rgba(245, 244, 237, 1), rgba(38, 38, 36, 1));
+    border: 1px solid light-dark(rgba(31, 30, 29, 0.15), rgba(222, 220, 209, 0.15));
+    font-size: 24px;
+}
+.card-back{
+    background-color: light-dark(rgba(214, 228, 246, 1), rgba(37, 62, 95, 1));
+    border: 1px solid light-dark(rgba(70, 130, 213, 1), rgba(70, 130, 213, 1));
+    transform: rotateY(180deg);
+    font-size: 28px;
+}
+.card-front,.card-back{
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+}
+.card-inner.flipped{
+    transform: rotateY(180deg);
+}
+.win-message {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 50px;
+}
+.card-inner.matched {
+    transform: rotateY(180deg);
+}
+.card-back.matched {
+    background-color: #dcfce7;
+    border-color: #16a34a;
+}
